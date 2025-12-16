@@ -98,8 +98,13 @@ module.exports = function({
       // Get a random commit message
       const commitMessage = getRandomCommitMessage();
       // Use both GIT_AUTHOR_DATE and GIT_COMMITTER_DATE to ensure correct display on GitHub
-      const gitCommitCommand = `GIT_AUTHOR_DATE="${date}" GIT_COMMITTER_DATE="${date}" git commit --quiet -m "${commitMessage}"`;
-      await execAsync(gitCommitCommand);
+      await execAsync(`git commit --quiet -m "${commitMessage}"`, {
+        env: {
+          ...process.env,
+          GIT_AUTHOR_DATE: date.toString(),
+          GIT_COMMITTER_DATE: date.toString()
+        }
+      });
     }
 
     spinner.succeed();
